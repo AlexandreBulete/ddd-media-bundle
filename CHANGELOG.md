@@ -1,3 +1,12 @@
+## [1.2.0] - 2026-12-23
+
+### 🚀 Features
+
+- Galleries, several pictures in order for one record
+
+### 📚 Documentation
+
+- Update CHANGELOG.md for 1.1.1
 ## [1.1.1] - 2026-11-25
 
 ### 🐛 Bug Fixes
