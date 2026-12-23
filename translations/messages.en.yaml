@@ -15,3 +15,8 @@ media:
     dimensions: Dimensions
     size: Size
     created_at: Added on
+    gallery:
+        position: Position
+        remove: Take off
+        add: Add pictures
+        add_help: "Added after the others. Change the positions to reorder them."

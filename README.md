@@ -111,6 +111,37 @@ library, one already gone is ignored. Call it on the picture a record
 replaces, takes off, or drops when the record is deleted — a picture sent
 from a record's form belongs to that record.
 
+## Several pictures for one record
+
+A gallery (a work's pictures, a project's screenshots) is an ordered list of
+ids kept by the record, as a single picture is. `Galleries` prepares what the
+form edits, and saves it:
+
+```php
+// The form: MediaGalleryType, its data a GalleryInput.
+$resource->gallery = $galleries->input($work->pictureIds);
+$builder->add('gallery', MediaGalleryType::class);
+
+// On submit: new alternative texts, the new order, the files appended.
+$change = $galleries->save($resource->gallery);
+// … dispatch the record's own command with $change->ids, then:
+$galleries->release($change); // the pictures taken off leave the library
+```
+
+Each picture shows its thumbnail with its alternative text, its position (to
+reorder) and a box to take it off; new files go after the others. Release only
+once the record no longer points at the pictures it dropped: until then the
+record's `MediaUsageInterface` keeps them, and `release()` never fails.
+
+```twig
+{% for picture in media_list(work.pictureIds) %}
+    <img src="{{ media_url(picture, 'work_large') }}" alt="{{ picture.alt }}">
+{% endfor %}
+```
+
+`media_list()` returns the media in the list's order, in one query, without
+the ids no longer in the library.
+
 ## Configuration
 
 ```yaml

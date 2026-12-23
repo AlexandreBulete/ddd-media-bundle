@@ -68,6 +68,33 @@ final class MediaUrls implements ResetInterface
     }
 
     /**
+     * The media of a list of ids (a gallery), in its order, in one query.
+     * An id no longer in the library is left out.
+     *
+     * @param iterable<MediaId|string|\Stringable|null>|null $ids
+     *
+     * @return list<Media>
+     */
+    public function list(?iterable $ids): array
+    {
+        if ($ids === null) {
+            return [];
+        }
+        $ids = [...$ids];
+        $this->preload($ids);
+
+        $list = [];
+        foreach ($ids as $id) {
+            $media = $this->media($id);
+            if ($media !== null) {
+                $list[] = $media;
+            }
+        }
+
+        return $list;
+    }
+
+    /**
      * The URL of the picture through a LiipImagine filter: resized on first
      * request, served as a static file afterwards. Null when there is none.
      */
